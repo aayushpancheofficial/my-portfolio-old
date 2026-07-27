@@ -414,7 +414,22 @@ document.addEventListener("DOMContentLoaded", () => {
   shareModalBtn.title = 'Copy Shareable Link';
   shareModalBtn.innerHTML = `<i class="ph ph-link"></i>`;
   blogModal.appendChild(shareModalBtn);
-  makeElementMagnetic(shareModalBtn, 0.35); // Apply magnetic effect
+  makeElementMagnetic(shareModalBtn, 0.35);
+
+  // --- Dynamic In-Modal Theme Toggle Button Injection ---
+  const themeModalBtn = document.createElement('button');
+  themeModalBtn.className = 'theme-modal-btn';
+  themeModalBtn.id = 'themeModalBtn';
+  themeModalBtn.title = 'Toggle Day/Night Mode';
+  themeModalBtn.innerHTML = `<i class="ph ph-sun"></i>`;
+  blogModal.appendChild(themeModalBtn);
+  makeElementMagnetic(themeModalBtn, 0.35);
+
+  themeModalBtn.addEventListener('click', () => {
+    blogModal.classList.toggle('light-reading-mode');
+    const isLight = blogModal.classList.contains('light-reading-mode');
+    themeModalBtn.innerHTML = isLight ? `<i class="ph ph-moon"></i>` : `<i class="ph ph-sun"></i>`;
+  });
 
   shareModalBtn.addEventListener('click', () => {
     const url = window.location.href;

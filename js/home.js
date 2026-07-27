@@ -4,7 +4,7 @@ const THEMES = {
   rain: { label: 'Rain Mode', icon: '<i class="ph ph-cloud-rain"></i>', type: 'image', src: 'images/rain.jpg' },
   snow: { label: 'Snow Mode', icon: '<i class="ph ph-snowflake"></i>', type: 'video', src: 'videos/snow.mp4' },
   sun: { label: 'Sunny Mode', icon: '<i class="ph ph-sun"></i>', type: 'video', src: 'videos/sunny.mp4' },
-  forest: { label: 'Forest Mode', icon: '<i class="ph ph-tree-evergreen"></i>', type: 'video', src: 'videos/2.mp4' }
+  dev: { label: 'Dev Mode', icon: '<i class="ph ph-atom"></i>', type: 'code', src: '' }
 };
 
 const bodyEl = document.body;
@@ -43,7 +43,7 @@ function initSparklesCanvas(canvas) {
   let offsetX = 0;
 
   function animate() {
-    if (!canvas.isConnected || !document.body.classList.contains('new')) {
+    if (!canvas.isConnected || !document.body.classList.contains('dev')) {
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
@@ -59,56 +59,56 @@ function initSparklesCanvas(canvas) {
       // Subtle center radial background glow
       const centerGrad = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 0, canvas.width / 2, canvas.height / 2, canvas.width / 1.5);
       centerGrad.addColorStop(0, 'rgba(56, 189, 248, 0.03)');
-    centerGrad.addColorStop(0.5, 'rgba(192, 132, 252, 0.01)');
-    centerGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = centerGrad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+      centerGrad.addColorStop(0.5, 'rgba(192, 132, 252, 0.01)');
+      centerGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = centerGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Mouse Parallax Lerp
-    const targetOffsetX = (mouse.x ? (mouse.x - canvas.width / 2) * -0.05 : 0);
-    offsetX += (targetOffsetX - offsetX) * 0.05;
+      // Mouse Parallax Lerp
+      const targetOffsetX = (mouse.x ? (mouse.x - canvas.width / 2) * -0.05 : 0);
+      offsetX += (targetOffsetX - offsetX) * 0.05;
 
-    // Slowly scroll the grid to the right
-    scrollX += 0.15;
+      // Slowly scroll the grid to the right
+      scrollX += 0.15;
 
-    const lineSpacing = 120;
-    const startX = (offsetX + scrollX) % lineSpacing - lineSpacing;
-    const endX = canvas.width + lineSpacing;
+      const lineSpacing = 120;
+      const startX = (offsetX + scrollX) % lineSpacing - lineSpacing;
+      const endX = canvas.width + lineSpacing;
 
-    // Draw Vertical Lines
-    for (let x = startX; x < endX; x += lineSpacing) {
-      // Create a vertical gradient for the line to fade out at top/bottom
-      const lineGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      lineGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
-      lineGrad.addColorStop(0.15, 'rgba(56, 189, 248, 0.02)');
-      lineGrad.addColorStop(0.5, 'rgba(192, 132, 252, 0.12)');
-      lineGrad.addColorStop(0.85, 'rgba(56, 189, 248, 0.02)');
-      lineGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      // Draw Vertical Lines
+      for (let x = startX; x < endX; x += lineSpacing) {
+        // Create a vertical gradient for the line to fade out at top/bottom
+        const lineGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        lineGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+        lineGrad.addColorStop(0.15, 'rgba(56, 189, 248, 0.02)');
+        lineGrad.addColorStop(0.5, 'rgba(192, 132, 252, 0.12)');
+        lineGrad.addColorStop(0.85, 'rgba(56, 189, 248, 0.02)');
+        lineGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
 
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, canvas.height);
-      ctx.strokeStyle = lineGrad;
-      ctx.lineWidth = 1.0;
-      ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 1.0;
+        ctx.stroke();
 
-      // Mouse interactive line glow / highlight
-      if (mouse.x !== null && mouse.y !== null) {
-        const distToLine = Math.abs(x - mouse.x);
-        if (distToLine < 100) {
-          const intensity = (1.0 - distToLine / 100) * 0.25;
-          const glowGrad = ctx.createRadialGradient(x, mouse.y, 0, x, mouse.y, 120);
-          glowGrad.addColorStop(0, `rgba(56, 189, 248, ${intensity})`);
-          glowGrad.addColorStop(0.5, `rgba(192, 132, 252, ${intensity * 0.3})`);
-          glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        // Mouse interactive line glow / highlight
+        if (mouse.x !== null && mouse.y !== null) {
+          const distToLine = Math.abs(x - mouse.x);
+          if (distToLine < 100) {
+            const intensity = (1.0 - distToLine / 100) * 0.25;
+            const glowGrad = ctx.createRadialGradient(x, mouse.y, 0, x, mouse.y, 120);
+            glowGrad.addColorStop(0, `rgba(56, 189, 248, ${intensity})`);
+            glowGrad.addColorStop(0.5, `rgba(192, 132, 252, ${intensity * 0.3})`);
+            glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
-          ctx.beginPath();
-          ctx.moveTo(x, Math.max(0, mouse.y - 120));
-          ctx.lineTo(x, Math.min(canvas.height, mouse.y + 120));
-          ctx.strokeStyle = glowGrad;
-          ctx.lineWidth = 2.0;
-          ctx.stroke();
-        }
+            ctx.beginPath();
+            ctx.moveTo(x, Math.max(0, mouse.y - 120));
+            ctx.lineTo(x, Math.min(canvas.height, mouse.y + 120));
+            ctx.strokeStyle = glowGrad;
+            ctx.lineWidth = 2.0;
+            ctx.stroke();
+          }
         }
       }
     }
@@ -123,7 +123,7 @@ function applyTheme(themeName) {
   const config = THEMES[themeName];
   if (!config) return;
 
-  bodyEl.classList.remove('rain', 'snow', 'sun', 'forest', 'aurora', 'new');
+  bodyEl.classList.remove('rain', 'snow', 'sun', 'dev', 'aurora', 'new');
   if (themeName !== 'space') bodyEl.classList.add(themeName);
   localStorage.setItem('aayush_theme', themeName);
 
@@ -134,12 +134,12 @@ function applyTheme(themeName) {
   const bgContainer = document.getElementById('dynamic-bg-container');
   if (bgContainer) {
     // Check if we already have a matching background layer to prevent redundant re-renders and lag
-    const existingLayer = bgContainer.querySelector('.bg-layer, #bg-new');
+    const existingLayer = bgContainer.querySelector('.bg-layer, #bg-dev');
     const existingId = existingLayer ? existingLayer.id : null;
-    const targetId = themeName === 'new' ? 'bg-new' : `bg-${themeName}`;
+    const targetId = themeName === 'dev' ? 'bg-dev' : `bg-${themeName}`;
 
     if (existingLayer && existingId === targetId) {
-      if (themeName === 'new') {
+      if (themeName === 'dev') {
         const canvas = existingLayer.querySelector('canvas') || document.getElementById('sparkles-canvas');
         if (canvas && !canvas.dataset.initialized) {
           canvas.className = 'code-bg-canvas';
@@ -171,7 +171,511 @@ function applyTheme(themeName) {
       mediaElement.src = encodedSrc;
       newLayer.appendChild(mediaElement);
     } else if (config.type === 'code') {
-      mediaElement = document.createElement('canvas');
+      mediaElement = doc
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      ument.createElement('canvas');
       mediaElement.className = 'code-bg-canvas';
       newLayer.appendChild(mediaElement);
     }
@@ -198,7 +702,8 @@ if (themeBtnDiv) {
 themeOptions.forEach(opt => {
   opt.addEventListener('click', (e) => {
     e.stopPropagation();
-    applyTheme(opt.dataset.theme);
+    ap
+    plyTheme(opt.dataset.theme);
     toggleDropdown(false);
   });
 });
@@ -206,7 +711,7 @@ themeOptions.forEach(opt => {
 document.addEventListener('click', () => toggleDropdown(false));
 
 // Initial Load
-const savedTheme = localStorage.getItem('aayush_theme') || 'new';
+const savedTheme = localStorage.getItem('aayush_theme') || 'dev';
 applyTheme(savedTheme);
 
 
@@ -226,13 +731,13 @@ navLinks.forEach(link => {
   if (!rainCanvas && !snowCanvas) return;
 
   const bodyEl = document.body;
-  
+
   let rainCtx = rainCanvas ? rainCanvas.getContext('2d', { alpha: true }) : null;
   let snowCtx = snowCanvas ? snowCanvas.getContext('2d', { alpha: true }) : null;
 
   let rainDrops = [];
   let snowFlakes = [];
-  
+
   let rainAnimationId = null;
   let snowAnimationId = null;
   let isTabActive = true;
@@ -241,15 +746,15 @@ navLinks.forEach(link => {
   function getParticleCounts() {
     const isMobile = window.innerWidth < 768;
     return {
-      rain: isMobile ? 40 : 80, 
-      snow: isMobile ? 30 : 60  
+      rain: isMobile ? 40 : 80,
+      snow: isMobile ? 30 : 60
     };
   }
 
   function resizeCanvases() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    
+
     if (rainCanvas) {
       rainCanvas.width = w;
       rainCanvas.height = h;
@@ -278,7 +783,7 @@ navLinks.forEach(link => {
   function drawRain() {
     if (!isTabActive || !bodyEl.classList.contains('rain')) {
       rainAnimationId = null;
-      return; 
+      return;
     }
 
     rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
@@ -310,7 +815,7 @@ navLinks.forEach(link => {
       snowFlakes.push({
         x: Math.random() * snowCanvas.width,
         y: Math.random() * snowCanvas.height,
-        radius: Math.random() * 2 + 1, 
+        radius: Math.random() * 2 + 1,
         speedY: Math.random() * 1.2 + 0.4,
         speedX: Math.random() * 0.8 - 0.4
       });
@@ -320,7 +825,7 @@ navLinks.forEach(link => {
   function drawSnow() {
     if (!isTabActive || !bodyEl.classList.contains('snow')) {
       snowAnimationId = null;
-      return; 
+      return;
     }
 
     snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
@@ -333,7 +838,7 @@ navLinks.forEach(link => {
       snowCtx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
       flake.y += flake.speedY;
       flake.x += flake.speedX;
-      
+
       if (flake.y > snowCanvas.height) {
         flake.y = -flake.radius;
         flake.x = Math.random() * snowCanvas.width;
@@ -345,11 +850,11 @@ navLinks.forEach(link => {
 
   // --- Theme Change Hook ---
   const originalApplyTheme = window.applyTheme;
-  window.applyTheme = function(themeName) {
+  window.applyTheme = function (themeName) {
     if (typeof originalApplyTheme === 'function') {
       originalApplyTheme(themeName);
     }
-    
+
     if (themeName === 'rain') {
       initRain();
       if (!rainAnimationId) drawRain();
@@ -367,7 +872,7 @@ navLinks.forEach(link => {
       resizeCanvases();
       initRain();
       initSnow();
-    }, 250); 
+    }, 250);
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -375,7 +880,7 @@ navLinks.forEach(link => {
       isTabActive = false;
     } else {
       isTabActive = true;
-      const currentTheme = localStorage.getItem('aayush_theme') || 'new';
+      const currentTheme = localStorage.getItem('aayush_theme') || 'dev';
       if (currentTheme === 'rain' && !rainAnimationId) drawRain();
       if (currentTheme === 'snow' && !snowAnimationId) drawSnow();
     }
@@ -383,7 +888,7 @@ navLinks.forEach(link => {
 
   // Initial load checks
   resizeCanvases();
-  const initialTheme = localStorage.getItem('aayush_theme') || 'new';
+  const initialTheme = localStorage.getItem('aayush_theme') || 'dev';
   if (initialTheme === 'rain') {
     initRain();
     drawRain();
@@ -536,8 +1041,6 @@ document.addEventListener('DOMContentLoaded', async () => {
           if (currentAudio) currentAudio.pause();
           currentAudio = new Audio(playUrl);
 
-          let playCount = 0; // Tracks number of plays to achieve 1 minute (2 * 30 seconds)
-
           currentAudio.play().then(() => {
             globalPlayBtn.className = "ph-fill ph-pause-circle";
             if (waveform) waveform.style.display = 'flex';
@@ -548,15 +1051,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           });
 
           currentAudio.onended = () => {
-            playCount++;
-            if (playCount < 2) {
-              // Loop once to get 1 minute total play time
-              currentAudio.currentTime = 0;
-              currentAudio.play().catch(err => console.error("Playback loop failed:", err));
-            } else {
-              globalPlayBtn.className = "ph-fill ph-play-circle";
-              if (waveform) waveform.style.display = 'none';
-            }
+            globalPlayBtn.className = "ph-fill ph-play-circle";
+            if (waveform) waveform.style.display = 'none';
           };
         } catch (err) {
           console.error("Audio error:", err);
@@ -570,6 +1066,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (spotifyIcon) {
     spotifyIcon.style.cursor = 'pointer';
     spotifyIcon.onclick = (e) => {
+      e.stopPropagation();
       if (typeof LASTFM_USERNAME !== 'undefined' && LASTFM_USERNAME !== "YOUR_LASTFM_USERNAME") {
         window.open(`https://www.last.fm/user/${LASTFM_USERNAME}`, '_blank');
       }
@@ -648,12 +1145,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutContainer = document.querySelector('.about-section-container');
   if (aboutContainer) aboutObserver.observe(aboutContainer);
 
-  window.aboutPrev = function() {
+  window.aboutPrev = function () {
     currentAboutIndex = (currentAboutIndex - 1 + aboutKeys.length) % aboutKeys.length;
     changeAboutContent(aboutKeys[currentAboutIndex], null);
   };
-  
-  window.aboutNext = function() {
+
+  window.aboutNext = function () {
     currentAboutIndex = (currentAboutIndex + 1) % aboutKeys.length;
     changeAboutContent(aboutKeys[currentAboutIndex], null);
   };
@@ -811,7 +1308,7 @@ function changeAboutContent(key, element) {
     }
   }
   addTaskBtn.addEventListener('click', (e) => { e.preventDefault(); addTask(); });
-  taskInput.addEventListener('keypress', (e) => { 
+  taskInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
       addTask();
@@ -985,7 +1482,7 @@ function changeAboutContent(key, element) {
   async function updateVisitorCount() {
     const hasVisited = localStorage.getItem('aayush_has_visited');
     const cachedCount = localStorage.getItem('aayush_last_known_global_visits');
-    
+
     // Show cached count immediately for faster perceived load time
     if (cachedCount) {
       visitorCountEl.innerHTML = `You are the <strong style="color: #bf55ff;">${Number(cachedCount).toLocaleString()}${getOrdinalSuffix(Number(cachedCount))}</strong> visitor`;
@@ -1033,8 +1530,8 @@ function changeAboutContent(key, element) {
 
     // 3. Fallback to Local Storage count if both services fail
     let localCount = parseInt(
-      localStorage.getItem('aayush_local_visits_v3') || 
-      localStorage.getItem('aayush_last_known_global_visits') || 
+      localStorage.getItem('aayush_local_visits_v3') ||
+      localStorage.getItem('aayush_last_known_global_visits') ||
       "53"
     );
 
@@ -1470,11 +1967,11 @@ if (document.readyState === 'loading') {
       isRunning = false;
       iconPlay.className = 'ph-fill ph-play';
       endTimeDisplay.textContent = '--:--';
-      
+
       // Play alarm sound
       const alarmSound = new Audio("https://www.soundjay.com/clock/sounds/alarm-clock-elapsed-01.mp3");
       alarmSound.play().catch(e => console.log("Audio play failed:", e));
-      
+
       // Basic completion alert
       setTimeout(() => alert("Time's up! Great study session! 🎯"), 100);
     }

@@ -766,10 +766,10 @@ body.light-mode .popover-content img[src$=".svg"] {
   text-transform: uppercase;
   letter-spacing: 5px;
   font-style: normal;
-  background: linear-gradient(to right, #16145c, #541010);
+  background: linear-gradient(to right, var(--theme-accent, #16145c), var(--theme-accent-2, #541010));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(5px 5px 15px rgba(0, 0, 0, 0.9));
+  filter: drop-shadow(5px 5px 15px rgba(0, 0, 0, 0.6));
   margin-bottom: 25px;
   animation: titleBreathe 5s ease-in-out infinite;
 }
@@ -777,10 +777,11 @@ body.light-mode .popover-content img[src$=".svg"] {
 .blogs-section {
   position: relative;
   z-index: 10;
-  background: #060913;
+  background: transparent;
 
   padding: 100px 5%;
   min-height: 100dvh;
+
 
 }
 
@@ -794,11 +795,11 @@ body.light-mode .popover-content img[src$=".svg"] {
   font-size: 3rem;
   font-weight: 800;
   margin-bottom: 10px;
-  color: white;
+  color: var(--theme-text, white);
 }
 
 .blog-header-container p {
-  color: #a0a8b8;
+  color: var(--theme-text-muted, #a0a8b8);
   font-size: 1.1rem;
   margin-bottom: 30px;
 }
@@ -1117,10 +1118,10 @@ body.light-mode .popover-content img[src$=".svg"] {
 .blog-modal {
   position: fixed;
   inset: 0;
-  z-index: 100000; /* High enough to overlay .top-nav */
-  background: rgba(6, 9, 19, 0.95);
+  z-index: 100000;
+  background: var(--theme-bg, #060913);
   backdrop-filter: none !important;
-  -webkit--webkit-backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -2127,3 +2128,108 @@ body.light-mode .yt-playlist-wrapper:hover {
   box-shadow: 0 20px 45px rgba(37, 99, 235, 0.25);
   border-color: rgba(37, 99, 235, 0.5);
 }
+
+/* --- Theme Variables for Blogs --- */
+:root {
+  --theme-accent: #ffffff;
+  --theme-accent-2: #a78bfa;
+  --theme-text: #ffffff;
+  --theme-text-muted: #b0c0e0;
+}
+body.rain {
+  --theme-accent: #00ced1;
+  --theme-accent-2: #20b2aa;
+  --theme-text: #e0ffff;
+  --theme-text-muted: #8fb3b3;
+}
+body.snow {
+  --theme-accent: #c7deff;
+  --theme-accent-2: #ffffff;
+  --theme-text: #eef4ff;
+  --theme-text-muted: #a0b8d8;
+}
+body.sun {
+  --theme-accent: #f59e0b;
+  --theme-accent-2: #ea580c;
+  --theme-text: #1a1a1a;
+  --theme-text-muted: #4b5563;
+}
+body.dev {
+  --theme-accent: #38bdf8;
+  --theme-accent-2: #1e3a8a;
+  --theme-text: #e6edf3;
+  --theme-text-muted: #7d8590;
+}
+
+/* --- Light Reading Mode for Blog Modal --- */
+.blog-modal.light-reading-mode {
+  background: #fdfdfd !important;
+  color: #1a1a1a !important;
+}
+.blog-modal.light-reading-mode .modal-glass {
+  background: transparent !important;
+}
+.blog-modal.light-reading-mode h1,
+.blog-modal.light-reading-mode h2,
+.blog-modal.light-reading-mode h3,
+.blog-modal.light-reading-mode h4,
+.blog-modal.light-reading-mode h5,
+.blog-modal.light-reading-mode h6,
+.blog-modal.light-reading-mode p,
+.blog-modal.light-reading-mode span,
+.blog-modal.light-reading-mode li,
+.blog-modal.light-reading-mode a {
+  color: #1a1a1a !important;
+}
+.blog-modal.light-reading-mode .close-modal,
+.blog-modal.light-reading-mode .back-modal-btn,
+.blog-modal.light-reading-mode .share-modal-btn,
+.blog-modal.light-reading-mode .theme-modal-btn {
+  color: #1a1a1a !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+.blog-modal.light-reading-mode .close-modal:hover,
+.blog-modal.light-reading-mode .back-modal-btn:hover,
+.blog-modal.light-reading-mode .share-modal-btn:hover,
+.blog-modal.light-reading-mode .theme-modal-btn:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+.theme-modal-btn {
+  position: fixed;
+  top: 100px;
+  right: 200px;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: none !important;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  cursor: pointer;
+  z-index: 10000;
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.theme-modal-btn:hover {
+  background: #f59e0b;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+@media (max-width: 768px) {
+  .theme-modal-btn {
+    top: 20px;
+    right: 140px; 
+    width: 45px;
+    height: 45px;
+    font-size: 1.1rem;
+    transform: translateX(15px);
+  }
+}
+
